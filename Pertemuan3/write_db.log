@@ -1,0 +1,64 @@
+2026-08-25 20:24:39,192 - INFO - Starting CSV ingestion to PostgreSQL...
+2026-08-25 20:24:39,310 - INFO - Processing olist_customers_dataset.csv for table public.dim_customer (DIM)
+2026-08-25 20:24:39,315 - INFO - Processing olist_geolocation_dataset.csv for table public.dim_geolocation (DIM)
+2026-08-25 20:24:39,318 - INFO - Processing olist_products_dataset.csv for table public.dim_product (DIM)
+2026-08-25 20:24:39,320 - INFO - Processing product_category_name_translation.csv for table public.dim_product_category (DIM)
+2026-08-25 20:24:39,323 - INFO - Processing olist_sellers_dataset.csv for table public.dim_seller (DIM)
+2026-08-25 20:24:39,326 - INFO - Processing olist_orders_dataset.csv for table public.fact_order (FACT)
+2026-08-25 20:24:39,329 - INFO - Processing olist_order_items_dataset.csv for table public.fact_order_item (FACT)
+2026-08-25 20:24:39,332 - INFO - Processing olist_order_payments_dataset.csv for table public.fact_order_payment (FACT)
+2026-08-25 20:24:39,335 - INFO - Processing olist_order_reviews_dataset.csv for table public.fact_order_review (FACT)
+2026-08-25 20:24:39,338 - INFO - CSV ingestion to PostgreSQL completed.
+2026-08-25 21:34:18,899 - INFO - Dataset sudah ada. Melewati proses download.
+2026-08-25 21:34:19,130 - INFO - Starting CSV ingestion to PostgreSQL...
+2026-08-25 21:34:19,168 - INFO - Processing olist_customers_dataset.csv for table public.dim_customer (DIM)
+2026-08-25 21:34:19,307 - INFO - Tabel public.dim_customer berhasil dihapus jika sudah ada
+2026-08-25 21:34:21,688 - INFO - Processing olist_geolocation_dataset.csv for table public.dim_geolocation (DIM)
+2026-08-25 21:34:22,237 - INFO - Tabel public.dim_geolocation berhasil dihapus jika sudah ada
+2026-08-25 21:35:01,528 - INFO - Processing olist_products_dataset.csv for table public.dim_product (DIM)
+2026-08-25 21:35:01,601 - INFO - Tabel public.dim_product berhasil dihapus jika sudah ada
+2026-08-25 21:35:02,752 - INFO - Processing product_category_name_translation.csv for table public.dim_product_category (DIM)
+2026-08-25 21:35:02,791 - INFO - Tabel public.dim_product_category berhasil dihapus jika sudah ada
+2026-08-25 21:35:02,806 - INFO - Processing olist_sellers_dataset.csv for table public.dim_seller (DIM)
+2026-08-25 21:35:02,817 - INFO - Tabel public.dim_seller berhasil dihapus jika sudah ada
+2026-08-25 21:35:02,996 - INFO - Processing olist_orders_dataset.csv for table public.fact_order (FACT)
+2026-08-25 21:35:16,331 - INFO - Dataset sudah ada. Melewati proses download.
+2026-08-25 21:35:16,568 - INFO - Starting CSV ingestion to PostgreSQL...
+2026-08-25 21:35:16,602 - INFO - ✅ Database connection established successfully
+2026-08-25 21:35:16,602 - INFO - Processing olist_customers_dataset.csv for table public.dim_customer (DIM)
+2026-08-25 21:35:16,734 - INFO - ✅ Successfully read olist_customers_dataset.csv into DataFrame
+2026-08-25 21:35:16,763 - INFO - ✅ Tabel public.dim_customer berhasil dihapus jika sudah ada
+2026-08-25 21:35:16,769 - INFO - Tabel public.dim_customer berhasil dihapus jika sudah ada
+2026-08-25 21:35:19,266 - INFO - Processing olist_geolocation_dataset.csv for table public.dim_geolocation (DIM)
+2026-08-25 21:35:19,739 - INFO - ✅ Successfully read olist_geolocation_dataset.csv into DataFrame
+2026-08-25 21:35:19,741 - INFO - ✅ Tabel public.dim_geolocation berhasil dihapus jika sudah ada
+2026-08-25 21:35:19,741 - INFO - Tabel public.dim_geolocation berhasil dihapus jika sudah ada
+2026-08-25 21:36:20,276 - INFO - Processing olist_products_dataset.csv for table public.dim_product (DIM)
+2026-08-25 21:36:20,314 - INFO - ✅ Successfully read olist_products_dataset.csv into DataFrame
+2026-08-25 21:36:20,315 - INFO - ✅ Tabel public.dim_product berhasil dihapus jika sudah ada
+2026-08-25 21:36:20,316 - INFO - Tabel public.dim_product berhasil dihapus jika sudah ada
+2026-08-25 21:36:21,772 - INFO - Processing product_category_name_translation.csv for table public.dim_product_category (DIM)
+2026-08-25 21:36:21,774 - INFO - ✅ Successfully read product_category_name_translation.csv into DataFrame
+2026-08-25 21:36:21,776 - INFO - ✅ Tabel public.dim_product_category berhasil dihapus jika sudah ada
+2026-08-25 21:36:21,778 - INFO - Tabel public.dim_product_category berhasil dihapus jika sudah ada
+2026-08-25 21:36:21,794 - INFO - Processing olist_sellers_dataset.csv for table public.dim_seller (DIM)
+2026-08-25 21:36:21,799 - INFO - ✅ Successfully read olist_sellers_dataset.csv into DataFrame
+2026-08-25 21:36:21,802 - INFO - ✅ Tabel public.dim_seller berhasil dihapus jika sudah ada
+2026-08-25 21:36:21,806 - INFO - Tabel public.dim_seller berhasil dihapus jika sudah ada
+2026-08-25 21:36:22,024 - INFO - Processing olist_orders_dataset.csv for table public.fact_order (FACT)
+2026-08-25 21:36:22,244 - INFO - ✅ Successfully read olist_orders_dataset.csv into DataFrame
+2026-08-25 21:36:22,247 - INFO - ✅ Tabel public.fact_order berhasil dihapus jika sudah ada
+2026-08-25 21:36:22,253 - INFO - Tabel public.fact_order berhasil dihapus jika sudah ada
+2026-08-25 21:36:24,830 - INFO - Processing olist_order_items_dataset.csv for table public.fact_order_item (FACT)
+2026-08-25 21:36:24,990 - INFO - ✅ Successfully read olist_order_items_dataset.csv into DataFrame
+2026-08-25 21:36:24,994 - INFO - ✅ Tabel public.fact_order_item berhasil dihapus jika sudah ada
+2026-08-25 21:36:24,999 - INFO - Tabel public.fact_order_item berhasil dihapus jika sudah ada
+2026-08-25 21:36:30,960 - INFO - Processing olist_order_payments_dataset.csv for table public.fact_order_payment (FACT)
+2026-08-25 21:36:31,031 - INFO - ✅ Successfully read olist_order_payments_dataset.csv into DataFrame
+2026-08-25 21:36:31,034 - INFO - ✅ Tabel public.fact_order_payment berhasil dihapus jika sudah ada
+2026-08-25 21:36:31,038 - INFO - Tabel public.fact_order_payment berhasil dihapus jika sudah ada
+2026-08-25 21:36:36,996 - INFO - Processing olist_order_reviews_dataset.csv for table public.fact_order_review (FACT)
+2026-08-25 21:36:37,224 - INFO - ✅ Successfully read olist_order_reviews_dataset.csv into DataFrame
+2026-08-25 21:36:37,227 - INFO - ✅ Tabel public.fact_order_review berhasil dihapus jika sudah ada
+2026-08-25 21:36:37,231 - INFO - Tabel public.fact_order_review berhasil dihapus jika sudah ada
+2026-08-25 21:36:41,697 - INFO - CSV ingestion to PostgreSQL completed.
