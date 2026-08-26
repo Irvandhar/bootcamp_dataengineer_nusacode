@@ -23,14 +23,14 @@ logging.basicConfig(
 ### =======
 
 
-DB_USER = "postgres"
+DB_USER = "clickhouse"
 DB_PASS = "admin123"
 DB_HOST = "localhost"
-DB_PORT = "5433"
+DB_PORT = "8123"
 DB_NAME = "nusacode_db"
 
 
-DB_URL = f"postgresql://{DB_USER}:{DB_PASS}@{DB_HOST}:{DB_PORT}/{DB_NAME}"
+DB_URL = f"clickhouse://{DB_USER}:{DB_PASS}@{DB_HOST}:{DB_PORT}/{DB_NAME}"
 
 ## ==============
 ## Ekstrak File Kaggle
@@ -82,15 +82,15 @@ def ekstrak_file():
 ### =======
 
 DATASET_MAP = [
-    ("dim_customer", "olist_customers_dataset.csv", "public.dim_customer", "DIM"),
-    ("dim_geolocation", "olist_geolocation_dataset.csv", "public.dim_geolocation", "DIM"),
-    ("dim_product", "olist_products_dataset.csv", "public.dim_product", "DIM"),
-    ("dim_product_category", "product_category_name_translation.csv", "public.dim_product_category", "DIM"),
-    ("dim_seller", "olist_sellers_dataset.csv", "public.dim_seller", "DIM"),
-    ("fact_order", "olist_orders_dataset.csv", "public.fact_order", "FACT"),
-    ("fact_order_item", "olist_order_items_dataset.csv", "public.fact_order_item", "FACT"),
-    ("fact_order_payment", "olist_order_payments_dataset.csv", "public.fact_order_payment", "FACT"),
-    ("fact_order_review", "olist_order_reviews_dataset.csv", "public.fact_order_review", "FACT")
+    ("dim_customer", "olist_customers_dataset.csv", "dim_customer", "DIM"),
+    ("dim_geolocation", "olist_geolocation_dataset.csv", "dim_geolocation", "DIM"),
+    ("dim_product", "olist_products_dataset.csv", "dim_product", "DIM"),
+    ("dim_product_category", "product_category_name_translation.csv", "dim_product_category", "DIM"),
+    ("dim_seller", "olist_sellers_dataset.csv", "dim_seller", "DIM"),
+    ("fact_order", "olist_orders_dataset.csv", "fact_order", "FACT"),
+    ("fact_order_item", "olist_order_items_dataset.csv", "fact_order_item", "FACT"),
+    ("fact_order_payment", "olist_order_payments_dataset.csv", "fact_order_payment", "FACT"),
+    ("fact_order_review", "olist_order_reviews_dataset.csv", "fact_order_review", "FACT")
 ]
 
 ARCHIVE_DIR = os.path.join(os.path.dirname(__file__), "archive")
@@ -99,10 +99,38 @@ ARCHIVE_DIR = os.path.join(os.path.dirname(__file__), "archive")
 # drop table if exist
 def drop_table_if_exist(engine, table_name: str): 
     with engine.connect() as conn:
-        conn.execute(text(f"DROP TABLE IF EXISTS {table_name} CASCADE;"))
+        conn.execute(text(f"DROP TABLE IF EXISTS {table_name};"))
         logging.info(f"✅ Tabel {table_name} berhasil dihapus jika sudah ada")
         conn.commit()
         logging.info(f"Tabel {table_name} berhasil dihapus jika sudah ada")
+
+def create_clickhouse_table(engine, table_name: str, df: pd.DataFrame):
+    type_mapping = {
+        'int64': 'Int64',
+        'float64': 'Float64',
+        'bool': 'UInt8',
+        'datetime64[ns]': 'DateTime',
+        'object': 'String'
+    }
+    
+    columns = []
+    for col_name, dtype in df.dtypes.items():
+        ch_type = type_mapping.get(str(dtype), 'String')
+        columns.append(f"`{col_name}` {ch_type}")
+        
+    columns_sql = ", ".join(columns)
+    
+    create_sql = f"""
+    CREATE TABLE IF NOT EXISTS {table_name} (
+        {columns_sql}
+    ) ENGINE = MergeTree()
+    ORDER BY tuple()
+    """
+    
+    with engine.connect() as conn:
+        conn.execute(text(create_sql))
+        conn.commit()
+        logging.info(f"✅ Tabel {table_name} berhasil dibuat di ClickHouse")
 
 
 # execute write table
@@ -127,19 +155,21 @@ def ingest_csv_to_postgres():
 
             # Drop table if exists
             drop_table_if_exist(engine, table_name)
+            
+            # Buat tabel secara eksplisit untuk ClickHouse
+            create_clickhouse_table(engine, table_name, df)
 
-            # Write DataFrame to PostgreSQL
+            # Write DataFrame to ClickHouse
             df.to_sql(
                 name = label, 
                 con = engine,
-                schema = table_name.split('.')[0],  # Extract schema from table_name
-                if_exists = 'replace',  # Replace the table if it already exists
+                if_exists = 'append',  # Harus append karena tabel sudah dibuat
                 index = False,  # Do not write DataFrame index as a column
                 chunksize = 1000  # Write in chunks of 1000 rows
             )
 
         except Exception as e:
-            logging.error(f"❌ Failed to ingest {csv_file} into PostgreSQL: {e}")
+            logging.error(f"❌ Failed to ingest {csv_file} into ClickHouse: {e}")
 
 
 #main function to run the ingestion
