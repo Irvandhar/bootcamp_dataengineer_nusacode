@@ -1,0 +1,14 @@
+# profiles.yml (simpan di ~/.dbt/profiles.yml)
+nusacodes_august:  # <-- Ini HARUS SAMA dengan nilai 'profile:' di dbt_project.yml
+  target: dev
+  outputs:
+    dev:
+      type: clickhouse
+      host: "{{ env_var('DBT_HOST') }}"
+      port: "{{ env_var('DBT_PORT') | int }}"
+      user: "{{ env_var('DBT_USER') }}"
+      password: "{{ env_var('DBT_PASSWORD') }}"
+      schema: "{{ env_var('DBT_SCHEMA') }}"
+      threads: "{{ env_var('DBT_THREADS') | int }}"
+      connect_timeout: "{{ env_var('DBT_CONNECT_TIMEOUT') | int }}"
+      retries: 1

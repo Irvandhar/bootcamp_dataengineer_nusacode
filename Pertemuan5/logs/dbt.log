@@ -1,0 +1,29 @@
+[0m15:07:31.969676 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000202F11BE900>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000202F25BBD90>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000202F25BB9D0>]}
+
+
+============================== 15:07:31.973235 | f8a6bcfb-42c4-400f-bbf6-27ccaab2a7ea ==============================
+[0m15:07:31.973235 [info ] [MainThread]: Running with dbt=1.11.14
+[0m15:07:31.973731 [debug] [MainThread]: running dbt with arguments {'version_check': 'True', 'no_print': 'None', 'static_parser': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'target_path': 'None', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'None', 'cache_selected_only': 'False', 'log_format': 'default', 'debug': 'False', 'fail_fast': 'False', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': 'C:\\Users\\Irvan\\.dbt', 'invocation_command': 'dbt init nusacodes_august', 'indirect_selection': 'eager', 'use_colors': 'True', 'use_experimental_parser': 'False', 'log_path': 'logs'}
+[0m15:07:31.987847 [debug] [MainThread]: Starter project path: C:\Users\Irvan\AppData\Local\Programs\Python\Python313\Lib\site-packages\dbt\include\starter_project
+[0m15:07:31.998022 [info ] [MainThread]: 
+Your new dbt project "nusacodes_august" was created!
+
+For more information on how to configure the profiles.yml file,
+please consult the dbt documentation here:
+
+  https://docs.getdbt.com/docs/configure-your-profile
+
+One more thing:
+
+Need help? Don't hesitate to reach out to us via GitHub issues or on Slack:
+
+  https://community.getdbt.com/
+
+Happy modeling!
+
+[0m15:07:31.998514 [info ] [MainThread]: Setting up your profile.
+[0m15:07:45.355779 [info ] [MainThread]: No sample profile found for clickhouse.
+[0m15:07:45.356656 [debug] [MainThread]: Command `dbt init` succeeded at 15:07:45.356558 after 13.48 seconds
+[0m15:07:45.356923 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000202F3718D60>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000202F363BE30>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000202F366CF30>]}
+[0m15:07:45.357209 [debug] [MainThread]: Flushing usage events
+[0m15:07:46.581239 [debug] [MainThread]: An error was encountered while trying to flush usage events

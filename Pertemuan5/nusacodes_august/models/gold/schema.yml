@@ -1,0 +1,20 @@
+# ============================================================================
+# Marts Layer — Model-Level Tests (Data Quality)
+# ============================================================================
+# Tes di layer ini memvalidasi bahwa data siap-pakai (dim & fact) memiliki
+# kualitas yang baik sebelum digunakan oleh BI tools atau analis.
+
+version: 2
+
+models:
+  - name: dim_customers
+    description: "Dimension table — data pelanggan dengan metrik agregat. Siap digunakan untuk segmentasi dan analisis customer."
+
+  - name: dim_products
+    description: "Dimension table — data produk dengan kategori bahasa Inggris. Siap digunakan untuk analisis kategori dan performa produk."
+
+  - name: dim_sellers
+    description: "Dimension table — data penjual dengan metrik performa. Siap digunakan untuk evaluasi seller."
+
+  - name: fct_orders
+    description: "Fact table — transaksi pesanan yang sudah dibersihkan dan siap analisis. Grain: satu baris per pesanan."

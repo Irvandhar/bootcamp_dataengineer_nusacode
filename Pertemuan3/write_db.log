@@ -47,3 +47,56 @@
 2026-08-26 09:55:17,833 - INFO - Tabel fact_order_review berhasil dihapus jika sudah ada
 2026-08-26 09:55:17,888 - INFO - ✅ Tabel fact_order_review berhasil dibuat di ClickHouse
 2026-08-26 09:55:26,884 - INFO - CSV ingestion to PostgreSQL completed.
+2026-08-26 20:46:08,403 - INFO - Dataset sudah ada. Melewati proses download.
+2026-08-26 20:46:08,652 - INFO - Starting CSV ingestion to PostgreSQL...
+2026-08-26 20:46:08,676 - ERROR - ❌ Failed to connect to the database: Can't load plugin: sqlalchemy.dialects:clickhouse
+2026-08-26 20:46:08,676 - INFO - CSV ingestion to PostgreSQL completed.
+2026-08-26 20:48:44,525 - INFO - Dataset sudah ada. Melewati proses download.
+2026-08-26 20:48:44,766 - INFO - Starting CSV ingestion to PostgreSQL...
+2026-08-26 20:48:44,872 - INFO - ✅ Database connection established successfully
+2026-08-26 20:48:44,872 - INFO - Processing olist_customers_dataset.csv for table dim_customer (DIM)
+2026-08-26 20:48:44,968 - INFO - ✅ Successfully read olist_customers_dataset.csv into DataFrame
+2026-08-26 20:48:45,071 - INFO - ✅ Tabel dim_customer berhasil dihapus jika sudah ada
+2026-08-26 20:48:45,071 - INFO - Tabel dim_customer berhasil dihapus jika sudah ada
+2026-08-26 20:48:45,126 - INFO - ✅ Tabel dim_customer berhasil dibuat di ClickHouse
+2026-08-26 20:48:52,412 - INFO - Processing olist_geolocation_dataset.csv for table dim_geolocation (DIM)
+2026-08-26 20:48:52,892 - INFO - ✅ Successfully read olist_geolocation_dataset.csv into DataFrame
+2026-08-26 20:48:52,895 - INFO - ✅ Tabel dim_geolocation berhasil dihapus jika sudah ada
+2026-08-26 20:48:52,895 - INFO - Tabel dim_geolocation berhasil dihapus jika sudah ada
+2026-08-26 20:48:52,959 - INFO - ✅ Tabel dim_geolocation berhasil dibuat di ClickHouse
+2026-08-26 20:50:04,134 - INFO - Processing olist_products_dataset.csv for table dim_product (DIM)
+2026-08-26 20:50:04,185 - INFO - ✅ Successfully read olist_products_dataset.csv into DataFrame
+2026-08-26 20:50:04,188 - INFO - ✅ Tabel dim_product berhasil dihapus jika sudah ada
+2026-08-26 20:50:04,188 - INFO - Tabel dim_product berhasil dihapus jika sudah ada
+2026-08-26 20:50:04,246 - INFO - ✅ Tabel dim_product berhasil dibuat di ClickHouse
+2026-08-26 20:50:06,735 - INFO - Processing product_category_name_translation.csv for table dim_product_category (DIM)
+2026-08-26 20:50:06,737 - INFO - ✅ Successfully read product_category_name_translation.csv into DataFrame
+2026-08-26 20:50:06,739 - INFO - ✅ Tabel dim_product_category berhasil dihapus jika sudah ada
+2026-08-26 20:50:06,740 - INFO - Tabel dim_product_category berhasil dihapus jika sudah ada
+2026-08-26 20:50:06,795 - INFO - ✅ Tabel dim_product_category berhasil dibuat di ClickHouse
+2026-08-26 20:50:06,944 - INFO - Processing olist_sellers_dataset.csv for table dim_seller (DIM)
+2026-08-26 20:50:06,949 - INFO - ✅ Successfully read olist_sellers_dataset.csv into DataFrame
+2026-08-26 20:50:06,951 - INFO - ✅ Tabel dim_seller berhasil dihapus jika sudah ada
+2026-08-26 20:50:06,951 - INFO - Tabel dim_seller berhasil dihapus jika sudah ada
+2026-08-26 20:50:07,005 - INFO - ✅ Tabel dim_seller berhasil dibuat di ClickHouse
+2026-08-26 20:50:07,357 - INFO - Processing olist_orders_dataset.csv for table fact_order (FACT)
+2026-08-26 20:50:07,572 - INFO - ✅ Successfully read olist_orders_dataset.csv into DataFrame
+2026-08-26 20:50:07,575 - INFO - ✅ Tabel fact_order berhasil dihapus jika sudah ada
+2026-08-26 20:50:07,575 - INFO - Tabel fact_order berhasil dihapus jika sudah ada
+2026-08-26 20:50:07,629 - INFO - ✅ Tabel fact_order berhasil dibuat di ClickHouse
+2026-08-26 20:50:16,599 - INFO - Processing olist_order_items_dataset.csv for table fact_order_item (FACT)
+2026-08-26 20:50:16,748 - INFO - ✅ Successfully read olist_order_items_dataset.csv into DataFrame
+2026-08-26 20:50:16,750 - INFO - ✅ Tabel fact_order_item berhasil dihapus jika sudah ada
+2026-08-26 20:50:16,751 - INFO - Tabel fact_order_item berhasil dihapus jika sudah ada
+2026-08-26 20:50:16,810 - INFO - ✅ Tabel fact_order_item berhasil dibuat di ClickHouse
+2026-08-26 20:50:26,549 - INFO - Processing olist_order_payments_dataset.csv for table fact_order_payment (FACT)
+2026-08-26 20:50:26,621 - INFO - ✅ Successfully read olist_order_payments_dataset.csv into DataFrame
+2026-08-26 20:50:26,666 - INFO - ✅ Tabel fact_order_payment berhasil dihapus jika sudah ada
+2026-08-26 20:50:26,666 - INFO - Tabel fact_order_payment berhasil dihapus jika sudah ada
+2026-08-26 20:50:26,721 - INFO - ✅ Tabel fact_order_payment berhasil dibuat di ClickHouse
+2026-08-26 20:50:34,181 - INFO - Processing olist_order_reviews_dataset.csv for table fact_order_review (FACT)
+2026-08-26 20:50:34,394 - INFO - ✅ Successfully read olist_order_reviews_dataset.csv into DataFrame
+2026-08-26 20:50:34,397 - INFO - ✅ Tabel fact_order_review berhasil dihapus jika sudah ada
+2026-08-26 20:50:34,397 - INFO - Tabel fact_order_review berhasil dihapus jika sudah ada
+2026-08-26 20:50:34,454 - INFO - ✅ Tabel fact_order_review berhasil dibuat di ClickHouse
+2026-08-26 20:50:42,566 - INFO - CSV ingestion to PostgreSQL completed.

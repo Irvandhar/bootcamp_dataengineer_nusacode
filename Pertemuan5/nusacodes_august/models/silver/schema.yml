@@ -1,0 +1,59 @@
+# ============================================================================
+# Staging Layer — Source Definitions & Tests
+# ============================================================================
+# Mendefinisikan sumber data mentah (raw_schema) yang digunakan oleh staging models.
+# Dengan deklarasi ini, model dbt bisa menggunakan {{ source() }} alih-alih
+# menulis hardcoded "raw_schema.nama_tabel".
+
+version: 2
+
+sources:
+  - name: public
+    description: "Data mentah Olist yang sudah di-load ke ClickHouse"
+    schema: "{{ env_var('DBT_SCHEMA') }}"
+    tables:
+      - name: dim_customer
+        description: "Data pelanggan Olist"
+
+      - name: dim_product
+        description: "Data produk Olist"
+
+      - name: dim_product_category
+        description: "Terjemahan kategori produk (Portugis -> Inggris)"
+
+      - name: dim_seller
+        description: "Data penjual Olist"
+
+      - name: fact_order
+        description: "Data pesanan/transaksi utama"
+
+      - name: fact_order_item
+        description: "Item detail dalam setiap pesanan"
+
+      - name: fact_order_payment
+        description: "Metode pembayaran per pesanan"
+
+      - name: fact_order_review
+        description: "Ulasan/review per pesanan"
+
+models:
+  - name: silver_dim_customers
+    description: "Silver model untuk data pelanggan. Membersihkan dan menstandarisasi kolom."
+
+  - name: silver_fact_orders
+    description: "Silver model untuk data pesanan. Menambahkan flag status."
+
+  - name: silver_fact_order_items
+    description: "Silver model untuk item pesanan. Memastikan harga dan freight bernilai positif."
+
+  - name: silver_dim_products
+    description: "Silver model untuk produk dengan kategori bahasa Inggris."
+
+  - name: silver_dim_sellers
+    description: "Silver model untuk data penjual."
+
+  - name: silver_fact_payments
+    description: "Silver model untuk pembayaran per pesanan."
+
+  - name: silver_fact_reviews
+    description: "Silver model untuk review pesanan. Menstandarisasi skor review."
